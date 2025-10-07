@@ -1,0 +1,53 @@
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django migrations
+*/migrations/*.pyc
+*/migrations/*.py[cod]
+*/migrations/__pycache__/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env/
+
+# Database files
+*.sqlite3
+*.db
+
+# Logs
+*.log
+
+# Static files (if you are collecting them)
+staticfiles/
+media/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml
+
+# Pytest cache
+.pytest_cache/
+
+# Byte-compiled and temporary files
+*.swp
+*~
+
+**/migrations/*.py
+!**/migrations/__init__.py
