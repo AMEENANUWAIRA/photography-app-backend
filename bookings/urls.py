@@ -2,8 +2,15 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    # User-side APIs
     path('bookings/', views.BookingListCreateAPIView.as_view(), name='booking-list-create'),
     path('bookings/<int:pk>/', views.BookingRetrieveUpdateDeleteAPIView.as_view(), name='booking-detail'),
     path('packages/', views.PackageListAPIView.as_view(), name='package-list'),
     path('clients/', views.ClientListCreateAPIView.as_view(), name='client-list-create'),
+
+    # Admin-side APIs
+    path('admin/dashboard/', views.AdminDashboardAPIView.as_view(), name='admin-dashboard'),
+    path('admin/bookings/', views.AdminBookingListAPIView.as_view(), name='admin-bookings'),
+    path('admin/clients/', views.AdminClientListAPIView.as_view(), name='admin-clients'),
+    path('admin/packages/', views.AdminPackageListAPIView.as_view(), name='admin-packages'),
 ]
