@@ -13,4 +13,13 @@ urlpatterns = [
     path('admin/bookings/', views.AdminBookingListAPIView.as_view(), name='admin-bookings'),
     path('admin/clients/', views.AdminClientListAPIView.as_view(), name='admin-clients'),
     path('admin/packages/', views.AdminPackageListAPIView.as_view(), name='admin-packages'),
+    path('admin/packages/create/', views.AdminPackageCreateAPIView.as_view(), name='admin-packages-create'),
+    path('admin/packages/<int:pk>/update/', views.AdminPackageUpdateAPIView.as_view(), name='admin-packages-update'),
+    path(
+    'admin/packages/<int:pk>/delete/',
+    views.AdminPackageDeleteAPIView.as_view(),
+    name='admin-packages-delete'
+),
+
+
 ]

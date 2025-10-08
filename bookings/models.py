@@ -60,7 +60,7 @@ class Package(models.Model):
     photographer_price = models.DecimalField(max_digits=10, decimal_places=2)
     cinematographer_price = models.DecimalField(max_digits=10, decimal_places=2)
 
-    budget_range = models.CharField(max_length=100, blank=True)
+    budget_range = models.JSONField(default=list, blank=True)
     key_features = models.JSONField(default=list, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)

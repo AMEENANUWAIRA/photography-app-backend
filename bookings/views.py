@@ -5,7 +5,6 @@ from django.db.models import Sum
 from .models import Booking, Package, Client
 from .serializers import BookingSerializer, PackageSerializer, ClientSerializer
 
-
 # =======================
 # Booking Views
 # =======================
@@ -52,14 +51,14 @@ class AdminDashboardAPIView(APIView):
 
         # Metrics
         total_bookings = Booking.objects.count()
-        active_bookings = Booking.objects.filter(status='confirmed').count()
-        total_revenue = Booking.objects.filter(status='confirmed').aggregate(total=Sum('total_amount'))['total'] or 0
+        active_bookings = Booking.objects.filter(status='Confirmed').count()
+        total_revenue = Booking.objects.filter(status='Confirmed').aggregate(total=Sum('total_amount'))['total'] or 0
         total_clients = Client.objects.count()
 
         # Packages sold count
         packages_sold = {}
         for package in Package.objects.all():
-            packages_sold[package.name.lower()] = Booking.objects.filter(package=package, status='confirmed').count()
+            packages_sold[package.name.lower()] = Booking.objects.filter(package=package, status='Confirmed').count()
 
         data = {
             "totalBookings": total_bookings,
@@ -107,3 +106,19 @@ class AdminPackageListAPIView(APIView):
         packages = Package.objects.all()
         serializer = PackageSerializer(packages, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
+    
+
+class AdminPackageCreateAPIView(generics.CreateAPIView):
+    queryset = Package.objects.all()
+    serializer_class = PackageSerializer
+    permission_classes = [permissions.AllowAny]  # Change to IsAdminUser in production
+
+class AdminPackageUpdateAPIView(generics.UpdateAPIView):
+    queryset = Package.objects.all()
+    serializer_class = PackageSerializer
+    permission_classes = [permissions.AllowAny]  # Change to IsAdminUser in production
+
+class AdminPackageDeleteAPIView(generics.DestroyAPIView):
+    queryset = Package.objects.all()
+    serializer_class = PackageSerializer
+    permission_classes = [permissions.AllowAny]  # Change to IsAdminUser in production
