@@ -3,7 +3,13 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.db.models import Sum
 from .models import Booking, Package, Client
-from .serializers import BookingSerializer, PackageSerializer, ClientSerializer
+from .serializers import (
+    BookingSerializer,
+    ClientDetailSerializer,
+    ClientSerializer,
+    PackageSerializer,
+    ClientUpdateSerializer,  # new serializer for updates
+)
 
 # =======================
 # Booking Views
@@ -12,6 +18,13 @@ class BookingListCreateAPIView(generics.ListCreateAPIView):
     queryset = Booking.objects.all()
     serializer_class = BookingSerializer
     permission_classes = [permissions.AllowAny]  # Change to IsAuthenticated in production
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        client_id = self.request.query_params.get('client_id')
+        if client_id:
+            queryset = queryset.filter(client__id=client_id)
+        return queryset
 
 
 class BookingRetrieveUpdateDeleteAPIView(generics.RetrieveUpdateDestroyAPIView):
@@ -95,6 +108,14 @@ class AdminClientListAPIView(APIView):
         serializer = ClientSerializer(clients, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
+class ClientRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Client.objects.all()
+    permission_classes = [permissions.AllowAny]
+    
+    def get_serializer_class(self):
+        if self.request.method in ['PUT', 'PATCH']:
+            return ClientUpdateSerializer
+        return ClientDetailSerializer
 
 # =======================
 # Admin Packages
@@ -106,17 +127,19 @@ class AdminPackageListAPIView(APIView):
         packages = Package.objects.all()
         serializer = PackageSerializer(packages, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
-    
+
 
 class AdminPackageCreateAPIView(generics.CreateAPIView):
     queryset = Package.objects.all()
     serializer_class = PackageSerializer
     permission_classes = [permissions.AllowAny]  # Change to IsAdminUser in production
 
+
 class AdminPackageUpdateAPIView(generics.UpdateAPIView):
     queryset = Package.objects.all()
     serializer_class = PackageSerializer
     permission_classes = [permissions.AllowAny]  # Change to IsAdminUser in production
+
 
 class AdminPackageDeleteAPIView(generics.DestroyAPIView):
     queryset = Package.objects.all()

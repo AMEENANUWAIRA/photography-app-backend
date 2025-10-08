@@ -16,6 +16,12 @@ class Client(models.Model):
     phone = models.CharField(max_length=20)
     location = models.CharField(max_length=100)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.ACTIVE)
+
+    # NEW FIELDS
+    whatsapp = models.CharField(max_length=20, blank=True, null=True)
+    homeAddress = models.TextField(blank=True, null=True)
+    notes = models.TextField(blank=True, null=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -41,6 +47,7 @@ class Client(models.Model):
     def last_booking_date(self):
         last_booking = self.bookings.order_by('-event_date').first()
         return last_booking.event_date if last_booking else None
+
 
 # ---------------------------
 # Package Model
