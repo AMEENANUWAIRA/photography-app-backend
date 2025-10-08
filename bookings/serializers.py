@@ -70,36 +70,13 @@ class ClientUpdateSerializer(serializers.ModelSerializer):
             'status',
         ]
 
-
-
 # ---------------------------
 # Package Serializer
 # ---------------------------
 class PackageSerializer(serializers.ModelSerializer):
-    bookings_count = serializers.IntegerField(source='bookings_count', read_only=True)
-    total_revenue = serializers.DecimalField(source='total_revenue', max_digits=12, decimal_places=2, read_only=True)
-
     class Meta:
         model = Package
-        fields = [
-            'id',
-            'name',
-            'description',
-            'status',
-            'base_price',
-            'album_price',
-            'extra_hour_price',
-            'photographer_price',
-            'cinematographer_price',
-            'budget_range',
-            'key_features',
-            'created_at',
-            'updated_at',
-            'bookings_count',
-            'total_revenue',
-        ]
-        read_only_fields = ['id', 'created_at', 'updated_at', 'bookings_count', 'total_revenue']
-
+        fields = '__all__'
 
 # ---------------------------
 # Booking Serializer
