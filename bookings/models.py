@@ -104,6 +104,7 @@ class Booking(models.Model):
 
     class Status(models.TextChoices):
         CONFIRMED = 'Confirmed', 'Confirmed'
+        COMPLETED = 'Completed', 'Completed'
         PENDING = 'Pending', 'Pending'
         CANCELLED = 'Cancelled', 'Cancelled'
 
@@ -138,43 +139,3 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"{self.booking_id} - {self.client.name}"
-
-    class EventType(models.TextChoices):
-        WEDDING = 'Wedding', 'Wedding'
-        ENGAGEMENT = 'Engagement', 'Engagement'
-        RECEPTION = 'Reception', 'Reception'
-        BIRTHDAY = 'Birthday', 'Birthday'
-        WEDDING_RECEPTION = 'Wedding + Reception', 'Wedding + Reception'
-        OTHER = 'Other', 'Other'
-
-    class Status(models.TextChoices):
-        CONFIRMED = 'Confirmed', 'Confirmed'
-        PENDING = 'Pending', 'Pending'
-        CANCELLED = 'Cancelled', 'Cancelled'
-
-    booking_id = models.CharField(max_length=20, unique=True, editable=False)
-
-    client = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='bookings')
-    package = models.ForeignKey(Package, on_delete=models.SET_NULL, null=True, blank=True, related_name='bookings')
-
-    event_date = models.DateField()
-    event_type = models.CharField(max_length=30, choices=EventType.choices, default=EventType.WEDDING)
-
-    total_amount = models.DecimalField(max_digits=10, decimal_places=2)
-    paid_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
-
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
-
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        if not self.booking_id:
-            last_booking = Booking.objects.order_by('id').last()
-            new_id = int(last_booking.booking_id.replace('BK','')) + 1 if last_booking else 1245
-            self.booking_id = f"BK{new_id:06d}"
-        super().save(*args, **kwargs)
-
-    def __str__(self):
-        return f"{self.booking_id} - {self.client.name}"
-
